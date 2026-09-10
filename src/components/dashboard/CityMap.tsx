@@ -280,7 +280,7 @@ function PopupShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function BusPopup({ bus }: { bus: Bus }) {
+function BusPopup({ bus }: { bus: LiveBus }) {
   return (
     <PopupShell>
       <div className="flex items-center justify-between">
