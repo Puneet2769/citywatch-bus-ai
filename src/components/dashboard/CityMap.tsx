@@ -293,7 +293,10 @@ function BusPopup({ bus }: { bus: LiveBus }) {
         <Row k="Driver" v={bus.driver} />
         <Row k="Conductor" v={bus.conductor} />
         <Row k="Location" v={bus.location} />
+        <Row k="Status" v={bus.status} />
         <Row k="Speed" v={`${bus.speed} km/h`} />
+        <Row k="GPS (simulated)" v={formatGps(bus.lat, bus.lng)} />
+        <Row k="Heading" v={`${Math.round((bus.heading + 360) % 360)}°`} />
         <Row k="Trip" v={`${bus.trip}/${bus.tripsPlanned}`} />
         <Row k="Trips completed today" v={`${bus.tripsCompleted}`} />
         <Row k="Fare collected" v={`₹${bus.fareToday.toLocaleString("en-IN")}`} />
