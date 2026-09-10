@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Minus, Plus, Locate, Camera, Satellite } from "lucide-react";
+import { Minus, Plus, Locate, Camera, Satellite, Radio } from "lucide-react";
 import {
-  buses,
   events,
   eventMeta,
   severityLabel,
-  type Bus,
   type RoadEvent,
 } from "@/data/fleet";
+import { useSimulatedBuses, formatGps, TICK_MS, type LiveBus } from "@/simulation/busSimulator";
 import { VerificationMeter } from "./VerificationMeter";
 
 const MIN_ZOOM = 1;
@@ -91,6 +90,9 @@ export function CityMap({
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const [dragging, setDragging] = useState(false);
 
+  // Simulated GPS feed — swap this hook for a live API later.
+  const buses = useSimulatedBuses();
+
   const selectedBus = selection?.kind === "bus" ? buses.find((b) => b.id === selection.id) : undefined;
   const selectedEvent =
     selection?.kind === "event" ? events.find((e) => e.id === selection.id) : undefined;
@@ -145,7 +147,7 @@ export function CityMap({
 
           {showBuses &&
             buses.map((bus) => (
-              <MarkerShell key={bus.id} x={bus.x} y={bus.y} inv={inv} z={selectedBus?.id === bus.id ? 40 : 20}>
+              <MarkerShell key={bus.id} x={bus.x} y={bus.y} inv={inv} z={selectedBus?.id === bus.id ? 40 : 20} smooth>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -174,6 +176,10 @@ export function CityMap({
           <p className="mt-1 text-foreground">
             {buses.length} buses tracked · {events.length} open detections
           </p>
+          <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ok">
+            <Radio className="size-3 animate-pulse" strokeWidth={2.4} />
+            Simulated GPS · live
+          </span>
         </div>
         <div className="pointer-events-auto flex flex-col gap-1.5">
           <MapButton onClick={() => zoomAt(zoom * 1.4, halfW(containerRef), halfH(containerRef))}>
@@ -240,16 +246,26 @@ function MarkerShell({
   y,
   inv,
   z,
+  smooth,
   children,
 }: {
   x: number;
   y: number;
   inv: number;
   z: number;
+  smooth?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="absolute" style={{ left: `${x}%`, top: `${y}%`, zIndex: z }}>
+    <div
+      className="absolute"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        zIndex: z,
+        transition: smooth ? `left ${TICK_MS}ms linear, top ${TICK_MS}ms linear` : undefined,
+      }}
+    >
       <div
         className="relative"
         style={{ transform: `translate(-50%, -50%) scale(${inv})`, transformOrigin: "center" }}
@@ -268,7 +284,7 @@ function PopupShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function BusPopup({ bus }: { bus: Bus }) {
+function BusPopup({ bus }: { bus: LiveBus }) {
   return (
     <PopupShell>
       <div className="flex items-center justify-between">
@@ -281,7 +297,10 @@ function BusPopup({ bus }: { bus: Bus }) {
         <Row k="Driver" v={bus.driver} />
         <Row k="Conductor" v={bus.conductor} />
         <Row k="Location" v={bus.location} />
+        <Row k="Status" v={bus.status} />
         <Row k="Speed" v={`${bus.speed} km/h`} />
+        <Row k="GPS (simulated)" v={formatGps(bus.lat, bus.lng)} />
+        <Row k="Heading" v={`${Math.round((bus.heading + 360) % 360)}°`} />
         <Row k="Trip" v={`${bus.trip}/${bus.tripsPlanned}`} />
         <Row k="Trips completed today" v={`${bus.tripsCompleted}`} />
         <Row k="Fare collected" v={`₹${bus.fareToday.toLocaleString("en-IN")}`} />
