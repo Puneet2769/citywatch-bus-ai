@@ -14,7 +14,7 @@ export function StatCards() {
   return (
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {stats.map((stat, i) => {
-        const Icon = icons[i];
+        const Icon = icons[i] ?? BusFront;
         const tone = tones[stat.tone];
         return (
           <article
