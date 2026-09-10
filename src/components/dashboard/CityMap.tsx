@@ -147,7 +147,7 @@ export function CityMap({
 
           {showBuses &&
             buses.map((bus) => (
-              <MarkerShell key={bus.id} x={bus.x} y={bus.y} inv={inv} z={selectedBus?.id === bus.id ? 40 : 20}>
+              <MarkerShell key={bus.id} x={bus.x} y={bus.y} inv={inv} z={selectedBus?.id === bus.id ? 40 : 20} smooth>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
