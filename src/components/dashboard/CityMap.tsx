@@ -176,6 +176,10 @@ export function CityMap({
           <p className="mt-1 text-foreground">
             {buses.length} buses tracked · {events.length} open detections
           </p>
+          <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ok">
+            <Radio className="size-3 animate-pulse" strokeWidth={2.4} />
+            Simulated GPS · live
+          </span>
         </div>
         <div className="pointer-events-auto flex flex-col gap-1.5">
           <MapButton onClick={() => zoomAt(zoom * 1.4, halfW(containerRef), halfH(containerRef))}>
