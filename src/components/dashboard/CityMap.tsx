@@ -90,6 +90,9 @@ export function CityMap({
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const [dragging, setDragging] = useState(false);
 
+  // Simulated GPS feed — swap this hook for a live API later.
+  const buses = useSimulatedBuses();
+
   const selectedBus = selection?.kind === "bus" ? buses.find((b) => b.id === selection.id) : undefined;
   const selectedEvent =
     selection?.kind === "event" ? events.find((e) => e.id === selection.id) : undefined;
