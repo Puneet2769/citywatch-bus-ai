@@ -242,16 +242,26 @@ function MarkerShell({
   y,
   inv,
   z,
+  smooth,
   children,
 }: {
   x: number;
   y: number;
   inv: number;
   z: number;
+  smooth?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="absolute" style={{ left: `${x}%`, top: `${y}%`, zIndex: z }}>
+    <div
+      className="absolute"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        zIndex: z,
+        transition: smooth ? `left ${TICK_MS}ms linear, top ${TICK_MS}ms linear` : undefined,
+      }}
+    >
       <div
         className="relative"
         style={{ transform: `translate(-50%, -50%) scale(${inv})`, transformOrigin: "center" }}
