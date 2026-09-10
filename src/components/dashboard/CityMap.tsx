@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Minus, Plus, Locate, Camera, Satellite } from "lucide-react";
+import { Minus, Plus, Locate, Camera, Satellite, Radio } from "lucide-react";
 import {
-  buses,
   events,
   eventMeta,
   severityLabel,
-  type Bus,
   type RoadEvent,
 } from "@/data/fleet";
+import { useSimulatedBuses, formatGps, TICK_MS, type LiveBus } from "@/simulation/busSimulator";
 import { VerificationMeter } from "./VerificationMeter";
 
 const MIN_ZOOM = 1;
