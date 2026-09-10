@@ -90,16 +90,19 @@ type SimState = {
 
 const pathLen = (p: Point[]) => p.length;
 
+/** Non-optional waypoint access (paths are never empty). */
+const at = (p: Point[], i: number): Point => p[((i % p.length) + p.length) % p.length]!;
+
 function segmentLength(path: Point[], seg: number) {
-  const a = path[seg];
-  const b = path[(seg + 1) % pathLen(path)];
+  const a = at(path, seg);
+  const b = at(path, seg + 1);
   return Math.hypot(b.x - a.x, b.y - a.y);
 }
 
 function createStates(): SimState[] {
   const perRoute: Record<string, number> = {};
   return buses.map((bus) => {
-    const path = routePaths[bus.route] ?? routePaths["R-12"];
+    const path = routePaths[bus.route] ?? routePaths["R-12"]!;
     const n = perRoute[bus.route] ?? 0;
     perRoute[bus.route] = n + 1;
     // Spread buses of the same route around their loop so they never overlap.
@@ -118,8 +121,8 @@ function createStates(): SimState[] {
 }
 
 function project(s: SimState): LiveBus {
-  const a = s.path[s.seg];
-  const b = s.path[(s.seg + 1) % pathLen(s.path)];
+  const a = at(s.path, s.seg);
+  const b = at(s.path, s.seg + 1);
   const x = a.x + (b.x - a.x) * s.t;
   const y = a.y + (b.y - a.y) * s.t;
   const { lat, lng } = toGps(x, y);
@@ -141,8 +144,8 @@ function advance(s: SimState) {
     s.dwell -= 1;
     return;
   }
-  const a = s.path[s.seg];
-  const b = s.path[(s.seg + 1) % pathLen(s.path)];
+  const a = at(s.path, s.seg);
+  const b = at(s.path, s.seg + 1);
   s.heading = (Math.atan2(b.x - a.x, a.y - b.y) * 180) / Math.PI;
 
   // Gentle speed drift so readings look like real telemetry.
