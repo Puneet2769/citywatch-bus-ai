@@ -163,18 +163,19 @@ function advance(s: SimState) {
   }
 }
 
-/** Subscribe to the simulated GPS feed. */
-export function useSimulatedBuses(): LiveBus[] {
+/** Subscribe to the simulated GPS feed. Pass `false` to pause the feed. */
+export function useSimulatedBuses(running = true): LiveBus[] {
   const [states] = useState(createStates);
   const [live, setLive] = useState<LiveBus[]>(() => states.map(project));
 
   useEffect(() => {
+    if (!running) return;
     const id = setInterval(() => {
       states.forEach(advance);
       setLive(states.map(project));
     }, TICK_MS);
     return () => clearInterval(id);
-  }, [states]);
+  }, [states, running]);
 
   return live;
 }

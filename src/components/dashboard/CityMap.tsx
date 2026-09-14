@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Minus, Plus, Locate, Camera, Satellite, Radio } from "lucide-react";
-import {
-  events,
-  eventMeta,
-  severityLabel,
-  type RoadEvent,
-} from "@/data/fleet";
+import { eventMeta, severityLabel, type RoadEvent } from "@/data/fleet";
+import { useApp } from "@/state/appStore";
 import { useSimulatedBuses, formatGps, TICK_MS, type LiveBus } from "@/simulation/busSimulator";
 import { VerificationMeter } from "./VerificationMeter";
 
@@ -24,12 +20,14 @@ export function CityMap({
   showBuses,
   showEvents,
   focus,
+  events,
 }: {
   selection: Selection;
   onSelect: (s: Selection) => void;
   showBuses: boolean;
   showEvents: boolean;
   focus: { x: number; y: number; token: number } | null;
+  events: RoadEvent[];
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
@@ -91,7 +89,8 @@ export function CityMap({
   const [dragging, setDragging] = useState(false);
 
   // Simulated GPS feed — swap this hook for a live API later.
-  const buses = useSimulatedBuses();
+  const { settings } = useApp();
+  const buses = useSimulatedBuses(settings.simulationRunning);
 
   const selectedBus = selection?.kind === "bus" ? buses.find((b) => b.id === selection.id) : undefined;
   const selectedEvent =

@@ -1,7 +1,7 @@
 import { BusFront, TriangleAlert, Construction, Waypoints } from "lucide-react";
-import { stats } from "@/data/fleet";
-
-const icons = [BusFront, TriangleAlert, Construction, Waypoints];
+import { Link } from "@tanstack/react-router";
+import { buses } from "@/data/fleet";
+import { useApp } from "@/state/appStore";
 
 const tones = {
   primary: { text: "text-fleet", bg: "bg-fleet-soft", rail: "bg-fleet" },
@@ -11,15 +11,56 @@ const tones = {
 } as const;
 
 export function StatCards() {
+  const { activeEvents } = useApp();
+
+  const congestion = activeEvents.filter((e) => e.category === "Traffic congestion");
+  const roadIssues = activeEvents.filter((e) => e.category !== "Traffic congestion");
+
+  const cards = [
+    {
+      label: "Active Buses",
+      value: buses.length,
+      note: "live simulated GPS feed",
+      tone: "primary" as const,
+      icon: BusFront,
+      to: "/fleet" as const,
+    },
+    {
+      label: "Active Alerts",
+      value: activeEvents.length,
+      note: `${activeEvents.filter((e) => e.status !== "Verified").length} awaiting review`,
+      tone: "critical" as const,
+      icon: TriangleAlert,
+      to: "/events" as const,
+    },
+    {
+      label: "Road Issues",
+      value: roadIssues.length,
+      note: `${roadIssues.filter((e) => e.detections > 1).length} verified by 2+ buses`,
+      tone: "high" as const,
+      icon: Construction,
+      to: "/infrastructure" as const,
+    },
+    {
+      label: "Traffic Hotspots",
+      value: congestion.length,
+      note: `${congestion.filter((e) => e.severity === "critical").length} critical this hour`,
+      tone: "moderate" as const,
+      icon: Waypoints,
+      to: "/traffic" as const,
+    },
+  ];
+
   return (
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-      {stats.map((stat, i) => {
-        const Icon = icons[i] ?? BusFront;
+      {cards.map((stat) => {
+        const Icon = stat.icon;
         const tone = tones[stat.tone];
         return (
-          <article
+          <Link
             key={stat.label}
-            className="relative overflow-hidden rounded-xl border border-border bg-card px-4 py-3.5 shadow-panel"
+            to={stat.to}
+            className="relative overflow-hidden rounded-xl border border-border bg-card px-4 py-3.5 shadow-panel transition hover:border-signal hover:shadow-popup"
           >
             <span className={`absolute inset-y-0 left-0 w-1 ${tone.rail}`} />
             <div className="flex items-start justify-between">
@@ -34,7 +75,7 @@ export function StatCards() {
               {stat.value}
             </p>
             <p className="mt-1.5 text-[11px] text-muted-foreground">{stat.note}</p>
-          </article>
+          </Link>
         );
       })}
     </div>
