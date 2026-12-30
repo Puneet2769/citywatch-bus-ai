@@ -35,13 +35,13 @@ export function AppShell({
   const navigate = useNavigate();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background font-sans text-foreground">
+    <div className="ops-shell flex h-screen overflow-hidden bg-background font-sans text-foreground">
       <Sidebar />
 
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-6 py-4">
-          <div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+        <header className="ops-topbar flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-6 py-4">
+          <div className="min-w-0">
+            <h1 className="ops-page-title font-display text-2xl font-semibold tracking-tight text-foreground">
               {title}
             </h1>
             <p className="text-[12.5px] text-muted-foreground">{subtitle}</p>
@@ -152,7 +152,7 @@ export function AppShell({
           </div>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+        <div className="ops-canvas min-h-0 flex-1 overflow-y-auto">{children}</div>
       </main>
     </div>
   );

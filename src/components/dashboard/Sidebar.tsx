@@ -28,9 +28,9 @@ export function Sidebar() {
   const navigate = useNavigate();
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col bg-command text-command-foreground">
-      <Link to="/" className="flex items-center gap-3 border-b border-command-border px-5 py-5">
-        <span className="grid size-9 place-items-center rounded-lg bg-command-accent text-lg">
+    <aside className="ops-sidebar flex w-64 shrink-0 flex-col bg-command text-command-foreground">
+      <Link to="/" className="ops-brand flex items-center gap-3 border-b border-command-border px-5 py-5">
+        <span className="ops-brand-mark grid size-9 place-items-center rounded-lg bg-command-accent text-lg">
           🚍
         </span>
         <div className="leading-tight">
@@ -39,7 +39,7 @@ export function Sidebar() {
         </div>
       </Link>
 
-      <nav className="flex-1 space-y-1 px-3 py-5">
+      <nav className="ops-nav flex-1 space-y-1 px-3 py-5">
         <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-command-muted">
           Operations
         </p>
@@ -61,7 +61,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="border-t border-command-border px-3 py-4">
+      <div className="ops-sidebar-footer border-t border-command-border px-3 py-4">
         <Link to="/settings" className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-command-hover">
           <span className="grid size-9 place-items-center rounded-full bg-command-accent text-xs font-semibold">
             PP

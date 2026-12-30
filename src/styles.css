@@ -41,8 +41,8 @@
   --color-moderate: var(--moderate);
   --color-moderate-soft: var(--moderate-soft);
 
-  --shadow-panel: 0 1px 2px oklch(0.25 0.04 250 / 0.06), 0 8px 24px -16px oklch(0.25 0.04 250 / 0.22);
-  --shadow-popup: 0 12px 32px -8px oklch(0.25 0.04 250 / 0.28);
+  --shadow-panel: 0 2px 6px oklch(0.25 0.04 250 / 0.045), 0 16px 36px -24px oklch(0.25 0.04 250 / 0.26);
+  --shadow-popup: 0 16px 40px -12px oklch(0.25 0.04 250 / 0.28);
   --shadow-marker: 0 2px 6px oklch(0.25 0.04 250 / 0.35);
   --shadow-inset-active: inset 0 0 0 1px oklch(1 0 0 / 0.06);
 
@@ -188,5 +188,139 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+.ops-shell {
+  background: var(--background);
+}
+
+.ops-sidebar {
+  position: relative;
+  border-right: 1px solid color-mix(in oklab, var(--command-border) 72%, transparent);
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--command) 92%, var(--fleet) 8%),
+    var(--command) 46%,
+    color-mix(in oklab, var(--command) 94%, var(--foreground) 6%)
+  );
+  box-shadow: inset -1px 0 color-mix(in oklab, var(--command-foreground) 3%, transparent);
+}
+
+.ops-brand {
+  min-height: 76px;
+  border-color: color-mix(in oklab, var(--command-border) 82%, var(--command-foreground) 18%);
+}
+
+.ops-brand-mark {
+  border: 1px solid color-mix(in oklab, var(--command-foreground) 9%, transparent);
+  box-shadow: inset 0 1px color-mix(in oklab, var(--command-foreground) 8%, transparent);
+}
+
+.ops-nav > a {
+  position: relative;
+  min-height: 40px;
+  border: 1px solid transparent;
+}
+
+.ops-nav > a[data-status="active"] {
+  border-color: color-mix(in oklab, var(--command-foreground) 8%, transparent);
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--command-accent) 84%, var(--fleet) 16%),
+    var(--command-accent)
+  );
+}
+
+.ops-nav > a[data-status="active"]::before {
+  position: absolute;
+  inset-block: 25%;
+  left: -1px;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--signal);
+  content: "";
+}
+
+.ops-sidebar-footer {
+  border-color: color-mix(in oklab, var(--command-border) 82%, var(--command-foreground) 18%);
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--command) 94%, var(--foreground) 6%));
+}
+
+.ops-topbar {
+  position: relative;
+  z-index: 10;
+  border-color: color-mix(in oklab, var(--border) 78%, var(--fleet) 22%);
+  background: color-mix(in oklab, var(--card) 95%, var(--fleet-soft) 5%);
+  box-shadow: 0 3px 14px -12px oklch(0.25 0.04 250 / 0.3);
+}
+
+.ops-page-title {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--fleet);
+}
+
+.ops-canvas {
+  background:
+    radial-gradient(ellipse at 82% 0%, color-mix(in oklab, var(--fleet-soft) 52%, transparent), transparent 34rem),
+    var(--background);
+}
+
+.ops-canvas [class~="shadow-panel"] {
+  border-color: color-mix(in oklab, var(--border) 86%, var(--fleet) 14%);
+  box-shadow: var(--shadow-panel);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ops-canvas a[class~="shadow-panel"]:hover {
+  border-color: color-mix(in oklab, var(--border) 48%, var(--fleet) 52%);
+  box-shadow: var(--shadow-popup);
+}
+
+.ops-shell :where(a, button, input, [role="switch"], [role="slider"]):focus-visible {
+  outline: 2px solid var(--fleet);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .ops-sidebar {
+    width: 4.5rem;
+  }
+
+  .ops-brand {
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+
+  .ops-brand > div,
+  .ops-nav > p,
+  .ops-nav > a > span {
+    display: none;
+  }
+
+  .ops-nav {
+    padding-inline: 0.5rem;
+  }
+
+  .ops-nav > a {
+    justify-content: center;
+    padding-inline: 0.5rem;
+    font-size: 0;
+  }
+
+  .ops-nav > a svg {
+    flex-shrink: 0;
+  }
+
+  .ops-sidebar-footer > a,
+  .ops-sidebar-footer > div:not(:last-child) {
+    display: none;
+  }
+
+  .ops-sidebar-footer > div:last-child > a,
+  .ops-sidebar-footer > div:last-child > button {
+    justify-content: center;
+    padding-inline: 0.5rem;
+    font-size: 0;
   }
 }
